@@ -4,7 +4,7 @@ This project is a reference implementation of FIXP Performance Session Layer. It
 
 Silver Flash provides an implementation for JVM; it requires Java 8.
 
-The project name is taken from the name of roller coaster at Chicago's Riverview amusement park (long gone, unfortunately). The coaster was sleek and shiny --  what this project aspires to.
+The project name is taken from the name of roller coaster at Chicago's Riverview amusement park (long gone, unfortunately). The coaster was aerodynamic and fast but also had a shiny style --  what this project aspires to.
 
 ![Silver Flash](https://chuckmanchicagonostalgia.files.wordpress.com/2012/10/photo-chicago-riverview-amusement-park-silver-flash-roller-coaster-at-night-by-platform-1958.jpg?w=473)
 
