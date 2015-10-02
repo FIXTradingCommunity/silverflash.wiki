@@ -1,0 +1,10 @@
+Contributions to the Silver Flash project are welcome. They must conform to code style standards and be consistent with the project road map. All contributed implementation code must be accompanied by unit tests that demonstrate the proposed enhancement or defect resolution. Contributions of behavioral and performance tests are especially welcome.
+
+# Code Style
+The style standard for this project is [Google Java Style](http://google.github.io/styleguide/javaguide.html)
+
+Code formatters for popular IDEs are available in project [google/styleguide](https://github.com/google/styleguide)
+
+The **Checkstyle** tool has a profile for Google style. 
+
+I have noticed some discrepancies between Checkstyle and code formatter regarding indention level. Nevertheless, it important that indention be created with two spaces rather than tabs.
