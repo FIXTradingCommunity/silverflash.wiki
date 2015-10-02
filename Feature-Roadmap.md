@@ -1,17 +1,17 @@
-# Version 1.0
-Goal: Implement all FIXP features.
+## Release 1.0
+**Goal: Implement all FIXP features** -- conformant to [FIXP specification Release Candidate 2](https://github.com/FIXTradingCommunity/fixp-specification).
 * Point-to-point session negotiation and establishment, transport unbinding, and end of logical flow
 * All flow types: Recoverable, Idempotent, Unsequenced, None
 * Retransmission request and retransmission for Recoverable flow
 * NotApplied gap notification for Idempotent flow
 * Multicast session with Topic message
 
-Goal: integration with presentation layer
+**Goal: integration with presentation layer**
 * Message framing
 * Session messages encoded with Simple Binary Encoding (SBE)
 
-Goal: integration with transport layer
+**Goal: integration with transport layer**
 * Transport wrappers for TCP, UDP unicast, UDP multicast, in-memory transport for internal messaging
 
-Goal: message storage for Recoverable flows
+**Goal: message storage for Recoverable flows**
 * At least one cluster implementation and at least one in-memory store implementation
