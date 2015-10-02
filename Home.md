@@ -13,3 +13,9 @@ The project name is taken from the name of roller coaster at Chicago's Riverview
 FIX Performance Session Layer (FIXP) is a lightweight protocol designed to replace the traditional FIX session protocol (known officially as FIXT) for high performance use cases. It supports both point-to-point exchange of application messages as well as multicasts for market data and the like.
 
 For an explanation of FIXP and access to the protocol specification, see [FIXP Specification](http://fixtradingcommunity.github.io/fixp-specification/)
+
+## Simple Binary Encoding
+
+Silver Flash encodes session messages using Simple Binary Encoding (SBE). SBE is a FIX standard for binary message encoding.
+
+For an explanation of SBE benefits, see [FIX Simple Binary Encoding](http://fixtradingcommunity.github.io/fix-simple-binary-encoding/).
