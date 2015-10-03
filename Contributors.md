@@ -9,5 +9,13 @@ The **Checkstyle** tool has a profile for Google style.
 
 I have noticed some discrepancies between Checkstyle and code formatter regarding indention level. Nevertheless, it important that indention be created with two spaces rather than tabs.
 
+### Fluent Interface
+
+Classes with many attributes should follow the [Fluent Interface](http://www.martinfowler.com/bliki/FluentInterface.html) style.
+
+### Dependency Injection
+
+No dependency injection framework is used. Rather, when many attributes must be set to form a viable object, use a dedicated **Builder** with fluent interface and inject the Builder into the object's constructor.
+
 ## Project Modules
 The **silverflash-core** module should have minimal dependencies and contain the code needed for all applications that use FIXP. Add-ons such as particular a data store implementation for message recovery should be organized as separate modules so they do not impose dependencies on applications that don't use them.
