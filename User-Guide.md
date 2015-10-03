@@ -19,9 +19,7 @@ On both client and server side, the application must provide a Consumer for rece
 ```java
   class MyReceiver implements MessageConsumer<UUID> {
 
-    @Override
     public void accept(ByteBuffer buf, Session<UUID> session, long seqNo) {
-      int bytesToReceive = buf.remaining();
       // FIXP sessions are identified by a UUID
       UUID sessionId = session.getSessionId();
       // Decode and handle the received message
@@ -45,6 +43,8 @@ Transports may either be connectionless or connection oriented. In the case of T
     tcpAcceptor.open().get();
 ```
 
+### Accepting a new session
+
 Sessions are instantiated by a Function that is invoked by the TcpAcceptor when a new TCP connection is accepted. The function sets all of the characteristics of a new FIXP session. Note that on the server side, it is essential to invoke `asServer()` to tell the new session to play the server role in FIXP session establishment.
 
 ```java
@@ -60,7 +60,7 @@ Sessions are instantiated by a Function that is invoked by the TcpAcceptor when 
                   .withBufferSupplier(
                       new SingleBufferSupplier(ByteBuffer.allocate(16 * 1024).order(
                           ByteOrder.nativeOrder())))
-                  .withMessageConsumer(myReceiver)
+                  .withMessageConsumer(serverReceiver)
                   .withOutboundFlow(FlowType.IDEMPOTENT)
                   .withOutboundKeepaliveInterval(keepAliveInterval)
                   .asServer().build();
@@ -74,4 +74,53 @@ Sessions are instantiated by a Function that is invoked by the TcpAcceptor when 
         return null;
       }
     };
+```
+
+## Creating a client
+
+Creating a client is simpler than the server side. You create a Connector transport and instantiate a session object directly. You just have one additional task on the client side -- to generate a unique session ID.
+
+```java
+      Transport clientTransport =
+          new TcpConnectorTransport(engine.getIOReactor().getSelector(), serverAddress);
+      UUID sessionId = SessionId.generateUUID();
+
+      FixpSession clientSession =
+          FixpSession
+              .builder()
+              .withReactor(engine.getReactor())
+              .withTransport(clientTransport)
+              .withBufferSupplier(
+                  new SingleBufferSupplier(ByteBuffer.allocate(16 * 1024).order(
+                      ByteOrder.nativeOrder())))
+              .withMessageConsumer(clientReceiver)
+              .withOutboundFlow(FlowType.IDEMPOTENT)
+              .withSessionId(sessionId)
+              .withClientCredentials(userCredentials.getBytes())
+              .withOutboundKeepaliveInterval(keepAliveInterval).build();
+```
+
+## Opening a client session
+
+Opening a session, like many functions in Silver Flash, is an asynchronous operation. It returns a CompletableFuture that lets you register a function to run when the operation completes. 
+
+```java
+       CompletableFuture<ByteBuffer> readyFuture =
+            new SessionReadyFuture(client.getSessionId(), engine.getReactor());
+        readyFuture.thenRun(startTrading);
+        client.open();
+```
+
+Similarly, a future can be registered to invoke a cleanup function when a session terminates.
+
+## Sending an application message
+
+Once a session has received notification that establishment is complete, your application is free to send application messages.
+
+```java 
+    ByteBuffer buf = ByteBuffer.allocate(8096).order(ByteOrder.nativeOrder());
+
+    buf.clear();
+    // Encode a message
+    clientSession.send(buf);
 ```
