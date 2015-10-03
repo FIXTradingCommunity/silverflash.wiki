@@ -5,6 +5,7 @@
 * Retransmission request and retransmission for Recoverable flow
 * NotApplied gap notification for Idempotent flow
 * Multicast session with Topic message
+* Session multiplexing
 
 **Goal: integration with presentation layer**
 * Message framing
@@ -15,3 +16,7 @@
 
 **Goal: message storage for Recoverable flows**
 * At least one cluster implementation and at least one in-memory store implementation
+
+## To be prioritized
+* Out-of-band recovery
+* Message framing with Simple Open Framing Header
