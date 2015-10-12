@@ -9,7 +9,7 @@
 
 **Goal: integration with presentation layer**
 * Message framing
-* Session messages encoded with Simple Binary Encoding (SBE)
+* Session messages encoded with [Simple Binary Encoding (SBE)](https://github.com/FIXTradingCommunity/fix-simple-binary-encoding)
 
 **Goal: integration with transport layer**
 * Transport wrappers for TCP, UDP unicast, UDP multicast, in-memory transport for internal messaging
@@ -19,4 +19,4 @@
 
 ## To be prioritized
 * Out-of-band recovery
-* Message framing with Simple Open Framing Header
+* Message framing with [Simple Open Framing Header](https://github.com/FIXTradingCommunity/fix-simple-open-framing-header)
