@@ -8,7 +8,7 @@
 * Session multiplexing
 
 **Goal: integration with presentation layer**
-* Message framing
+* Message framing -- pluggable framing header including simple message size prefix and [Simple Open Framing Header](https://github.com/FIXTradingCommunity/fix-simple-open-framing-header)
 * Session messages encoded with [Simple Binary Encoding (SBE)](https://github.com/FIXTradingCommunity/fix-simple-binary-encoding)
 
 **Goal: integration with transport layer**
@@ -19,4 +19,4 @@
 
 ## To be prioritized
 * Out-of-band recovery
-* Message framing with [Simple Open Framing Header](https://github.com/FIXTradingCommunity/fix-simple-open-framing-header)
+
