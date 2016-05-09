@@ -1,3 +1,6 @@
+## Release 1.1
+**Goal: Implement all FIXP features** -- conformant to [FIXP specification Release Candidate 4](https://github.com/FIXTradingCommunity/fixp-specification)
+
 ## Release 1.0
 **Goal: Implement all FIXP features** -- conformant to [FIXP specification Release Candidate 2](https://github.com/FIXTradingCommunity/fixp-specification).
 * Point-to-point session negotiation and establishment, transport unbinding, and end of logical flow
