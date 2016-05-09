@@ -1,5 +1,5 @@
 ## Release 1.1
-**Goal: Implement all FIXP features** -- conformant to [FIXP specification Release Candidate 4](https://github.com/FIXTradingCommunity/fixp-specification)
+**Goal: Implement all FIXP features** -- conformant to [FIXP specification Release Candidate 3](https://github.com/FIXTradingCommunity/fixp-specification) and [SBE specification Release Candidate 4](https://github.com/FIXTradingCommunity/fix-simple-binary-encoding)
 
 ## Release 1.0
 **Goal: Implement all FIXP features** -- conformant to [FIXP specification Release Candidate 2](https://github.com/FIXTradingCommunity/fixp-specification).
