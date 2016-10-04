@@ -17,5 +17,9 @@ Classes with many attributes should follow the [Fluent Interface](http://www.mar
 
 No dependency injection framework is used. Rather, when many attributes must be set to form a viable object, use a dedicated **Builder** with fluent interface and inject the Builder into the object's constructor.
 
+### Generated Code
+
+Code for message classes is generated in the `generate-sources` phase of the Maven build into folder `target/generated-sources`.
+
 ## Project Modules
 The **silverflash-core** module should have minimal dependencies and contain the code needed for all applications that use FIXP. Add-ons such as particular a data store implementation for message recovery should be organized as separate modules so they do not impose dependencies on applications that don't use them.
